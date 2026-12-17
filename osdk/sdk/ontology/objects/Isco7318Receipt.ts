@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaterialStock } from './MaterialStock.js';
-import type { DeliveryOrder } from './DeliveryOrder.js';
+import type { Isco7318SchemeEntry } from './Isco7318SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CraftStep {
+export namespace Isco7318Receipt {
   export type PropertyKeys =
-    | 'craftStepId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModifiedAt'
-    | 'orderId'
-    | 'requiresPhysicalAi'
-    | 'sequenceOrder'
-    | 'stepName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly consumedMaterials: MaterialStock.ObjectSet;
-    readonly supportingOrders: $SingleLinkAccessor<DeliveryOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7318SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CraftStepId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly craftStepId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace CraftStep {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMinutes'
-     */
-    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace CraftStep {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'ReceiptId'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequiresPhysicalAi'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresPhysicalAi: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'RootCid'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly stepName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CraftStep {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CraftStep, CraftStep.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7318Receipt, Isco7318Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CraftStep.Props = keyof CraftStep.Props,
-  > = $Osdk.Instance<CraftStep, OPTIONS, K>;
+    K extends keyof Isco7318Receipt.Props = keyof Isco7318Receipt.Props,
+  > = $Osdk.Instance<Isco7318Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CraftStep.Props = keyof CraftStep.Props,
+    K extends keyof Isco7318Receipt.Props = keyof Isco7318Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CraftStep extends $ObjectTypeDefinition {
+export interface Isco7318Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CraftStep';
-  primaryKeyApiName: 'craftStepId';
+  apiName: 'Isco7318Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CraftStep.ObjectSet;
-    props: CraftStep.Props;
-    linksType: CraftStep.Links;
-    strictProps: CraftStep.StrictProps;
-    requiredProps: 'craftStepId';
-    apiName: 'CraftStep';
-    description: 'A single step in the handicraft production pipeline (e.g., cutting, stitching, finishing) that consumes registered material stock.';
-    displayName: 'Craft Step';
+    objectSet: Isco7318Receipt.ObjectSet;
+    props: Isco7318Receipt.Props;
+    linksType: Isco7318Receipt.Links;
+    strictProps: Isco7318Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7318Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7318.';
+    displayName: 'ISCO-7318 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface CraftStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumedMaterials: $ObjectMetadata.Link<MaterialStock, true>;
-      supportingOrders: $ObjectMetadata.Link<DeliveryOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7318SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'craftStepId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CraftStepId'
+       *   display name: 'CanonicalTargetId'
        */
-      craftStepId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface CraftStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMinutes'
-       */
-      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface CraftStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'ReceiptId'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresPhysicalAi'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresPhysicalAi: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'RootCid'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepName'
+       *   display name: 'SchemeEntryId'
        */
-      stepName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CraftStep extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CraftStep';
+    rid: 'ri.Isco7318Receipt';
     status: 'ACTIVE';
-    titleProperty: 'craftStepId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CraftStep = {
+export const Isco7318Receipt = {
   type: 'object',
-  apiName: 'CraftStep',
+  apiName: 'Isco7318Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'craftStepId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CraftStep',
+    rid: 'ri.Isco7318Receipt',
   },
-} satisfies CraftStep & { internalDoNotUseMetadata: { rid: string } } as CraftStep;
+} satisfies Isco7318Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7318Receipt;

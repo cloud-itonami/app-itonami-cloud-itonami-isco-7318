@@ -8,35 +8,35 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveGovernorDecision {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalRequired: {
-      displayName: 'ApprovalRequired';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    approverId: {
-      displayName: 'ApproverId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    decisionId: {
-      displayName: 'DecisionId';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    decisionTimestamp: {
-      displayName: 'DecisionTimestamp';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,20 +59,32 @@ export namespace approveGovernorDecision {
       nullable: false;
       type: 'string';
     };
-    graphState: {
-      displayName: 'GraphState';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    invariantViolations: {
-      displayName: 'InvariantViolations';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    ledgerEntryId: {
-      displayName: 'LedgerEntryId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,18 +104,18 @@ export namespace approveGovernorDecision {
   };
 
   /**
-   * Records human approval for a governor decision, transitioning the StateGraph from hold to commit state and enabling physical-AI task dispatch.
+   * Deterministically register a ISCO-7318 concept node from the official codebook.
    */
   export interface Params {
-    readonly approvalRequired: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly approverId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decisionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly decisionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +123,15 @@ export namespace approveGovernorDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphState: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly invariantViolations?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ledgerEntryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace approveGovernorDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records human approval for a governor decision, transitioning the StateGraph from hold to commit state and enabling physical-AI task dispatch.
+     * Deterministically register a ISCO-7318 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveGovernorDecision.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveGovernorDecision.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records human approval for a governor decision, transitioning the StateGraph from hold to commit state and enabling physical-AI task dispatch.
+ * Deterministically register a ISCO-7318 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} approvalRequired
- * @param {ActionParam.PrimitiveType<"string">} [approverId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} decisionId
- * @param {ActionParam.PrimitiveType<"timestamp">} decisionTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} graphState
- * @param {ActionParam.PrimitiveType<"string">} [invariantViolations]
- * @param {ActionParam.PrimitiveType<"string">} [ledgerEntryId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveGovernorDecision extends ActionDefinition<approveGovernorDecision.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveGovernorDecision';
-    description: 'Records human approval for a governor decision, transitioning the StateGraph from hold to commit state and enabling physical-AI task dispatch.';
-    displayName: 'Approve Governor Decision';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-7318 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      GovernorDecision: {
+      Isco7318ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveGovernorDecision.ParamsDefinition;
-    rid: 'ri.action.approve-governor-decision';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-governor-decision';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: approveGovernorDecision.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'approveGovernorDecision';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'approve-governor-decision';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveGovernorDecision: approveGovernorDecision = {
-  apiName: 'approveGovernorDecision',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'approve-governor-decision',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
